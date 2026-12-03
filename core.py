@@ -61,6 +61,39 @@ def merge_sort(items, key=lambda x: x):
               (when the keys are equal, take from the LEFT half -> stable)
     Target: O(n log n).
     """
+    # 1) Base case
+    if len(items) <= 1:
+        return items[:]
+    # 2) Divide the list in half
+    mid = len(items) // 2
+    left = items[:mid]
+    right = items[mid:]
+
+    # Recursively sort each half. 
+    # Assign each sorted list back to left and right
+    left = merge_sort(left,key)
+    right = merge_sort(right,key)
+
+    l = 0
+    r = 0
+    merged = []
+
+    # Comparison 
+    while l < len(left) and r < len(right):
+        if key(left[l]) <= key(right[r]):
+            merged.append(left[l])
+            l += 1
+        else:
+            merged.append(right[r])
+            r += 1
+    while l < len(left):
+        merged.append(left[l])
+        l += 1
+    while r < len(right):
+        merged.append(right[r])
+        r += 1
+    return merged
+
     raise NotImplementedError("Part 2: merge_sort")
 
 
@@ -73,6 +106,32 @@ def lower_bound(sorted_items, target, key=lambda x: x):
     Example: [1, 3, 3, 5, 9] with target 3 -> 1,  target 4 -> 3,  target 10 -> 5
     Target: O(log n).  Keep two pointers lo, hi and halve the range each step.
     """
+    # Initialize two pointers to define our search range.
+    # lo starts at index 0.
+    # hi starts at the length of the list (exclusive).
+    # Example: [1, 3, 3, 5, 9] -> lo = 0, hi = 5
+    lo = 0
+    hi = len(sorted_items)
+
+    # Continue searching while the range is not empty
+    # Stop when lo and hi meet
+    while lo < hi:
+        # Calculate mid point. 
+        mid = (lo + hi) // 2
+        # Use key to get value being compared.
+        # If the middle value is smaller than target
+        # eleminate mid and everything to the left.
+        if key(sorted_items[mid]) < target:
+            lo = mid + 1
+        # If mid is >= target
+        # keep mid as a possible answer and search the left
+        else: 
+            hi = mid
+    # Both pointers identify the first position
+    # where the value is >= target        
+    return lo
+
+
     raise NotImplementedError("Part 2: lower_bound")
 
 
@@ -98,18 +157,82 @@ class MinHeap:
 
     def push(self, priority, item):
         """Add an item. Append at the end, then 'bubble up'. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.push")
+        # Create an entry with using the arguments priority, count, and items
+        entry = (priority,self._count,item)
+        # increment count for next insertion
+        self._count += 1
+        # add the entry to the heap
+        self._a.append(entry)
+        # get index of latest inserted entry
+        i = len(self._a) - 1
+        while i > 0:
+            parent = (i-1) // 2
+            # Compare both the priority and counter
+            if self._a[i][:2] < self._a[parent][:2]:
+                self._a[i],self._a[parent] = self._a[parent],self._a[i]
+                i = parent
+            else:
+                break
+       #raise NotImplementedError("Part 3: MinHeap.push")
 
     def peek(self):
         """Return (priority, item) with the smallest priority without removing it.
         Raise IndexError if the heap is empty. O(1)."""
-        raise NotImplementedError("Part 3: MinHeap.peek")
+        # check if empty
+        if len(self._a) == 0:
+            raise IndexError("Peek from empty heap")
+        # Unpack the tuple from the first entry in the heap
+        priority, counter, item = self._a[0]
+        # return only priority and item
+        return (priority,item)
+       #raise NotImplementedError("Part 3: MinHeap.peek")
 
     def pop(self):
         """Remove and return (priority, item) with the smallest priority.
         Move the last entry to the top, then 'bubble down'.
         Raise IndexError if the heap is empty. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.pop")
+        if len(self._a) == 0:
+            raise IndexError("Pop from empty heap")
+        # Save the smallest-priority entry 
+        root = self._a[0]
+
+        # Remove last entry from heap
+        last = self._a.pop()
+
+        # Move last entry to the root
+        if len(self._a) > 0:
+            self._a[0] = last
+            i = 0
+
+            # Bubble down until priority is restored
+
+            while True:
+                left = 2 * i + 1
+                right = 2 * i + 2
+                smallest = i
+
+                if left < len(self._a):
+                    if self._a[left][:2] < self._a[smallest][:2]:
+                        smallest = left
+                # Check whether the right child is smaller
+                if right < len(self._a):
+                    if self._a[right][:2] < self._a[smallest][:2]:
+                        smallest = right
+
+                # If the parent is already smallest, stop
+                if smallest == i:
+                    break
+
+                # Swap the parent with the smaller child
+                self._a[i], self._a[smallest] = (
+                    self._a[smallest], self._a[i]
+                )
+
+                # Continue checking from the new position
+                i = smallest
+        return(root[0],root[2])
+
+       #raise NotImplementedError("Part 3: MinHeap.pop")
 
 
 # =====================================================================
