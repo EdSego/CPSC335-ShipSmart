@@ -45,7 +45,24 @@ def build_index(records, key):
     Example: records with ids A, B, A  ->  ({"A": ..., "B": ...}, ["A"])
     Target: expected O(n) time.
     """
-    raise NotImplementedError("Part 1: build_index")
+    # Initialize empty dictionary and list
+    index = {}
+    duplicates = []
+    # Loop through the records
+    for record in records:
+        # Check whether the key already exist in our index
+        if record[key] not in index:
+            # If it doesn't exist, add the record to the dictionary.
+            # The key value becomes the dictionary key.
+            # and the entire record becomes its value
+            index[record[key]] = record
+        else:
+            # If the ID already exists, add it to the duplicates list.
+            # Do not replace the original record in the dictionary.
+            duplicates.append(record[key])
+
+    return (index,duplicates)
+    #raise NotImplementedError("Part 1: build_index")
 
 
 # =====================================================================
