@@ -389,7 +389,7 @@ def kmp_search(text, pattern):
         if text[i] == pattern[j]:
             i += 1
             j += 1
-
+            # if j is the length of the pattern
             if j == m:
                 matches.append(i - j)
                 j = lps[j - 1]
