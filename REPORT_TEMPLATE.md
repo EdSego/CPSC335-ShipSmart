@@ -23,18 +23,18 @@ Paste a screenshot of `python check_project.py` (the summary lines).
 
 | Part | Function           | Time complexity | One sentence: why |
 | ---- | ------------------ | --------------- | ----------------- |
-| 1    | build_index        |                 |                   |
-| 2    | merge_sort         |                 |                   |
-| 2    | lower_bound        |                 |                   |
-| 3    | MinHeap.push / pop |                 |                   |
-| 4    | greedy_select      |                 |                   |
-| 5    | dp_select          |                 |                   |
-| 6    | bfs_reachable      |                 |                   |
-| 6    | dijkstra           |                 |                   |
-| 6    | mst_kruskal        |                 |                   |
-| 7    | kmp_search         |                 |                   |
-| 8    | tour_brute_force   |                 |                   |
-| 8    | tour_heuristic     |                 |                   |
+| 1    | build_index        |    O(n)         | It goes through all n items once to build the index.                  |
+| 2    | merge_sort         |    O(n log n)   | It repeatedly divides the list in half and merges the sorted parts.                  |
+| 2    | lower_bound        |    O(log n)     | It cuts the search range in half during each step.                  |
+| 3    | MinHeap.push / pop |    O(log n)     | Each operation moves an item up or down the heap, which has a height of log n.                  |
+| 4    | greedy_select      |    O(n log n)   | It sorts the n items and then checks each item once.                  |
+| 5    | dp_select          |    O(n*capacity)| It fills a table with n rows and capacity + 1 columns.                  |
+| 6    | bfs_reachable      |    O(V+E)       | It visits each vertex (V) and checks each edge (E) at most once.                  |
+| 6    | dijkstra           |    O((V+E) log V)| It uses a min-heap to process V vertices and examine E edges while updating distances.                  |
+| 6    | mst_kruskal        |    O(E log E)   | It sorts the E edges (connections between vertices) by cost and checks them to build the minimum spanning tree.                  |
+| 7    | kmp_search         |    O(n+m)       | It preprocesses the pattern and searches the text without repeatedly checking previous characters.                  |
+| 8    | tour_brute_force   |    O(n!)      | It checks all n! possible arrangements of the stops, where n! (factorial) means multiplying n by every positive whole number below it.|
+| 8    | tour_heuristic     |    O(n^2)          | It compares possible stop choices and route reversals to improve the tour.                  |
 
 ## 5. Doubling test (Speed report tab)
 
