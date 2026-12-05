@@ -18,6 +18,7 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 ## 3. Self-check result
 
 Paste a screenshot of `python check_project.py` (the summary lines).
+![alt text](image.png)
 
 ## 4. Big-O table
 
