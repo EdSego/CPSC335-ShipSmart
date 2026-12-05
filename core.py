@@ -62,7 +62,7 @@ def build_index(records, key):
             duplicates.append(record[key])
 
     return (index,duplicates)
-    #raise NotImplementedError("Part 1: build_index")
+
 
 
 # =====================================================================
@@ -111,7 +111,6 @@ def merge_sort(items, key=lambda x: x):
         r += 1
     return merged
 
-    raise NotImplementedError("Part 2: merge_sort")
 
 
 def lower_bound(sorted_items, target, key=lambda x: x):
@@ -148,8 +147,6 @@ def lower_bound(sorted_items, target, key=lambda x: x):
     # where the value is >= target        
     return lo
 
-
-    raise NotImplementedError("Part 2: lower_bound")
 
 
 # =====================================================================
@@ -190,7 +187,6 @@ class MinHeap:
                 i = parent
             else:
                 break
-       #raise NotImplementedError("Part 3: MinHeap.push")
 
     def peek(self):
         """Return (priority, item) with the smallest priority without removing it.
@@ -202,7 +198,6 @@ class MinHeap:
         priority, counter, item = self._a[0]
         # return only priority and item
         return (priority,item)
-       #raise NotImplementedError("Part 3: MinHeap.peek")
 
     def pop(self):
         """Remove and return (priority, item) with the smallest priority.
@@ -248,8 +243,6 @@ class MinHeap:
                 # Continue checking from the new position
                 i = smallest
         return(root[0],root[2])
-
-       #raise NotImplementedError("Part 3: MinHeap.pop")
 
 
 # =====================================================================
@@ -617,7 +610,6 @@ def kmp_search(text, pattern):
             else:
                 i += 1
     return matches                
-    raise NotImplementedError("Part 7: kmp_search")
 
 
 # =====================================================================
@@ -637,7 +629,30 @@ def tour_brute_force(start, stops, dist):
     (do not repeat start at the end). If stops is empty return ([start], 0).
     Target: O(n!) - only for about 9 stops or fewer.
     """
-    raise NotImplementedError("Part 8: tour_brute_force")
+    # Check if stops is empty
+    if len(stops) == 0:
+        return([start],0)
+
+    # Initialize the best order and cost as none
+    # Use this as a baseline to compare
+    best_order = None
+    best_cost = None
+
+    # Generate every possible order of the delivery stops.
+    for perm in permutations(stops):
+        # Convert the pemutation into a list and add
+        # The starting location at the beginning.
+        order = [start] + list(perm)
+
+        # Calculate the best cost
+        cost = tour_cost(order,dist)
+        # The first route becomes our initial best route
+        # Update only if another cheaper route is found. 
+        if best_cost is None or cost < best_cost:
+            best_cost = cost
+            best_order = order
+    return (best_order, best_cost)
+    
 
 
 def tour_heuristic(start, stops, dist):
@@ -649,7 +664,63 @@ def tour_heuristic(start, stops, dist):
        reversal helps
     Return (order, cost) in the same format as tour_brute_force.
     """
-    raise NotImplementedError("Part 8: tour_heuristic")
+    # Check if there are no delivery stops,
+    # return the starting location
+    if len(stops) == 0:
+        return([start],0)
+    # Start our route at the starting location
+    order = [start]
+
+    # Keep track of which stops are still available
+    unvisited = list(stops)
+
+    # Track current location as we visit each stop.
+    current_location = start
+
+    while len(unvisited) > 0:
+        # Assuming the first unvisted stop is the closest
+        nearest = unvisited[0]
+
+        # Compare the distance to every reamining stop.
+        for stop in unvisited:
+            if dist[current_location][stop] < dist[current_location][nearest]:
+                nearest = stop
+        # Add the closest stop to the route        
+        order.append(nearest)
+
+        # Remove the stop so we don't visit it again.
+        unvisited.remove(nearest)
+        # Update our location for the next iteration.
+        current_location = nearest
+    # 2-opt 
+    # Calculate the total cost
+    best_cost = tour_cost(order,dist)
+
+    improved = True
+
+    while improved:
+        # Assuming no improvement exists at the start of each pass. 
+        improved = False
+        # Start at index 1
+        for i in range(1, len(order)-1):
+            # j is after i
+            for j in range(i + 1, len(order)):
+                # Reverse the section from i to j
+                new_order = (
+                    order[:i]
+                    + order[i:j+1][::-1]
+                    + order[j+1:]
+                )
+            # Calculate the cost of new route
+            new_cost = tour_cost(new_order,dist)
+            # Keep the new route only if it is shorter
+            if new_cost < best_cost:
+                order = new_order
+                best_cost = new_cost
+                improved = True
+
+
+    return (order,best_cost)
 
 
 # =====================================================================
