@@ -251,7 +251,38 @@ def greedy_select(items, capacity):
     Return (chosen_ids, total_value, total_weight), chosen_ids in the order taken.
     Target: O(n log n).
     """
-    raise NotImplementedError("Part 4: greedy_select")
+    # Create a new list so we do not change the original items.
+    items_copy = []
+
+    for item in items:
+        items_copy.append(item)
+
+    # Sort by value / weight, highest ratio first.
+    # merge_sort sorts smallest first, so we use a negative ratio.
+    def get_ratio(item):
+        return -(item["value"] / item["weight"])
+
+    items_copy = merge_sort(items_copy, key=get_ratio)
+
+    # Keep track of the selected items and totals.
+    chosen_ids = []
+    total_value = 0
+    total_weight = 0
+
+    # Go through the sorted items.
+    for item in items_copy:
+
+        # Check whether this item fits in the remaining capacity.
+        if total_weight + item["weight"] <= capacity:
+
+            # Take the item.
+            chosen_ids.append(item["id"])
+            total_value += item["value"]
+            total_weight += item["weight"]
+
+    return chosen_ids, total_value, total_weight
+
+    #raise NotImplementedError("Part 4: greedy_select")
 
 
 # =====================================================================
@@ -269,7 +300,66 @@ def dp_select(items, capacity):
     Return (chosen_ids, total_value, total_weight). chosen_ids in the same order
     as the items list. Target: O(n * capacity) time.
     """
-    raise NotImplementedError("Part 5: dp_select")
+    # Get the number of items.
+    n = len(items)
+
+    # Create a table with (n + 1) rows and (capacity + 1) columns.
+    # Every position starts at 0.
+    best = []
+
+    for i in range(n + 1):
+        row = []
+        for c in range(capacity + 1):
+            row.append(0)
+        best.append(row)
+
+    # Fill in the table.
+    for i in range(1, n + 1):
+
+        # Get the current item's weight and value.
+        weight = items[i - 1]["weight"]
+        value = items[i - 1]["value"]
+
+        for c in range(capacity + 1):
+
+            # Option 1: Skip the current item.
+            best[i][c] = best[i - 1][c]
+
+            # Option 2: Take the current item if it fits.
+            if weight <= c:
+                take_value = best[i - 1][c - weight] + value
+
+                # Keep whichever option gives the higher value.
+                if take_value > best[i][c]:
+                    best[i][c] = take_value
+
+    # Walk backwards through the table to find selected items.
+    chosen_ids = []
+    total_weight = 0
+    total_value = 0
+
+    c = capacity
+
+    for i in range(n, 0, -1):
+
+        # If the value changed, the current item was taken.
+        if best[i][c] != best[i - 1][c]:
+
+            item = items[i - 1]
+
+            chosen_ids.append(item["id"])
+            total_weight += item["weight"]
+            total_value += item["value"]
+
+            # Reduce the remaining capacity.
+            c -= item["weight"]
+
+    # The backwards search found items in reverse order.
+    # Reverse the list to match the original items order.
+    chosen_ids.reverse()
+
+    return chosen_ids, total_value, total_weight
+    #raise NotImplementedError("Part 5: dp_select")
 
 
 # =====================================================================
@@ -285,7 +375,42 @@ def bfs_reachable(graph, start, blocked_edge=None):
     Return a dict  node -> number of hops from start  for every reachable node
     (start itself has 0). Use collections.deque as the queue. Target: O(V + E).
     """
-    raise NotImplementedError("Part 6: bfs_reachable")
+    from collections import deque
+
+    # Store the distance (number of hops) from the start node.
+    distances = {start: 0}
+
+    # Create a queue and add the starting node.
+    queue = deque()
+    queue.append(start)
+
+    # Continue until there are no more nodes to visit.
+    while queue:
+
+        # Remove the first node from the queue.
+        current = queue.popleft()
+
+        # Look at all neighbors of the current node.
+        for neighbor, weight in graph[current]:
+
+            # Skip the edge if it is blocked.
+            if blocked_edge is not None:
+                if ((current, neighbor) == blocked_edge or
+                    (neighbor, current) == blocked_edge):
+                    continue
+
+            # Only visit nodes we have not visited before.
+            if neighbor not in distances:
+
+                # Record the number of hops from the start.
+                distances[neighbor] = distances[current] + 1
+
+                # Add the neighbor to the queue.
+                queue.append(neighbor)
+
+    return distances
+
+    #raise NotImplementedError("Part 6: bfs_reachable")
 
 
 def dijkstra(graph, start):
@@ -296,7 +421,48 @@ def dijkstra(graph, start):
       prev[node] : the node just before it on that path (prev[start] = None)
     Only reachable nodes appear in dist and prev. Target: O((V + E) log V).
     """
-    raise NotImplementedError("Part 6: dijkstra")
+    # Store the shortest known distances.
+    dist = {start: 0}
+
+    # Store the previous node on each shortest path.
+    prev = {start: None}
+
+    # Create the MinHeap.
+    heap = MinHeap()
+
+    # Add the starting node with distance 0.
+    heap.push(0, start)
+
+    # Continue until the heap is empty.
+    while len(heap) > 0:
+
+        # Get the node with the smallest distance.
+        current_distance, current = heap.pop()
+
+        # Skip outdated entries in the heap.
+        if current_distance != dist[current]:
+            continue
+
+        # Check all neighbors.
+        for neighbor, weight in graph[current]:
+
+            # Calculate the distance through the current node.
+            new_distance = current_distance + weight
+
+            # Check if this is a new or shorter path.
+            if neighbor not in dist or new_distance < dist[neighbor]:
+
+                # Update the shortest distance.
+                dist[neighbor] = new_distance
+
+                # Remember where we came from.
+                prev[neighbor] = current
+
+                # Add the updated distance to the heap.
+                heap.push(new_distance, neighbor)
+
+    return dist, prev
+    #raise NotImplementedError("Part 6: dijkstra")
 
 
 def path_to(prev, target):
@@ -321,7 +487,58 @@ def mst_kruskal(nodes, edges):
     in different components. Return (tree_edges, total_cost), tree_edges as
     (u, v, cost) in the order added. Target: O(E log E).
     """
-    raise NotImplementedError("Part 6: mst_kruskal")
+    # Sort edges by cost, smallest first.
+    sorted_edges = merge_sort(edges, key=lambda edge: edge[2])
+
+    # Give every node its own group.
+    parent = {}
+    rank = {}
+
+    for node in nodes:
+        parent[node] = node
+        rank[node] = 0
+
+    # Store the selected edges and total cost.
+    tree_edges = []
+    total_cost = 0
+
+    # Check edges from cheapest to most expensive.
+    for u, v, cost in sorted_edges:
+
+        # Find the root of the first node.
+        root_u = u
+        while parent[root_u] != root_u:
+            root_u = parent[root_u]
+
+        # Find the root of the second node.
+        root_v = v
+        while parent[root_v] != root_v:
+            root_v = parent[root_v]
+
+        # Only connect nodes from different groups.
+        if root_u != root_v:
+
+            # Combine the two groups using their ranks.
+            if rank[root_u] < rank[root_v]:
+                parent[root_u] = root_v
+
+            elif rank[root_u] > rank[root_v]:
+                parent[root_v] = root_u
+
+            else:
+                parent[root_v] = root_u
+                rank[root_u] += 1
+
+            # Add the edge to the minimum spanning tree.
+            tree_edges.append((u, v, cost))
+            total_cost += cost
+
+        # Stop when we have enough edges.
+        if len(tree_edges) == len(nodes) - 1:
+            break
+
+    return tree_edges, total_cost
+    #raise NotImplementedError("Part 6: mst_kruskal")
 
 
 # =====================================================================
