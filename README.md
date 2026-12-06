@@ -1,36 +1,63 @@
 # ShipSmart
 
-Same-day delivery planner for a local fulfillment center
+Same-day delivery planner for a local fulfillment center.
 
-CPSC 335 Algorithm Engineering - Final Project (pairs). All data is simulated for learning.
+CPSC 335 Algorithm Engineering — Final Project
+
+ShipSmart is a Python application that demonstrates eight algorithmic components used in delivery logistics, including sorting, searching, order prioritization, route planning, and optimization. The project uses simulated data to compare different algorithms and their performance.
+
+**Live Application:** https://cpsc335-shipsmart.streamlit.app/
 
 ## Quick start
-```
+
+Install the required dependencies and run the application locally:
+
+```bash
 pip install -r requirements.txt
-streamlit run app.py          # the app opens in your browser
-python check_project.py       # which parts of core.py pass
-python main.py --demo         # every part, printed in the terminal
+streamlit run app.py
 ```
-On Mac use `pip3` / `python3`. If `streamlit` is "not found", use `python -m streamlit run app.py`.
 
-## What you write
-Only **core.py** (the 8 algorithm parts). Every tab of the app shows "Not implemented yet"
-until the function it needs works.
+Additional commands:
 
-| File | What it is | Edit it? |
-|---|---|---|
-| core.py | The algorithm engine, Parts 1-8 | **Yes, this is your work** |
-| app.py | Streamlit app, one tab per part | Optional (improve the look) |
-| theme.py | This project's words, priority rule and data mapping | No |
-| glue.py | Small helpers that connect the data to core.py | No |
-| main.py | Terminal demo | No |
-| check_project.py, tests/ | Self-check and public tests | No |
-| data/ | Simulated data | No |
-| REPORT_TEMPLATE.md | Your report outline | Fill in, export as PDF |
+```bash
+python check_project.py       # Run the project self-check
+python main.py --demo         # Demonstrate all algorithm parts in the terminal
+python -m pytest              # Run the public tests
+```
 
-## Suggested split
-- Student A: Parts 1, 2, 3, 7  (data and text)
-- Student B: Parts 4, 5, 6     (decisions and routes)
-- Together: Part 8, the report, deployment and the presentation
+On macOS, use `pip3` and `python3` if needed. If the `streamlit` command is not recognized, use `python -m streamlit run app.py`.
 
-Write Part 2 (merge_sort) and Part 3 (MinHeap) early: other parts use them.
+## Project files
+
+The project implements eight algorithm parts in `core.py`, with a Streamlit interface for demonstrating and comparing their results.
+
+| File                 | Description                                                  |
+| -------------------- | ------------------------------------------------------------ |
+| `core.py`            | Algorithm implementations for Parts 1–8                      |
+| `app.py`             | Streamlit application with interactive demonstrations        |
+| `theme.py`           | Project configuration, priority rules, and data mapping      |
+| `glue.py`            | Helper functions connecting simulated data to the algorithms |
+| `main.py`            | Command-line demonstration                                   |
+| `check_project.py`   | Self-check for the eight algorithm parts                     |
+| `tests/`             | Public algorithm tests                                       |
+| `data/`              | Simulated delivery and road network data                     |
+| `REPORT_TEMPLATE.md` | Project report source                                        |
+
+### Algorithms implemented
+
+| Part | Algorithm                                       |
+| ---- | ----------------------------------------------- |
+| 1    | Hash table indexing                             |
+| 2    | Merge sort and binary search                    |
+| 3    | Min-heap priority queue                         |
+| 4    | Greedy selection                                |
+| 5    | Dynamic programming                             |
+| 6    | BFS, Dijkstra, and Kruskal's MST                |
+| 7    | Knuth-Morris-Pratt (KMP) string matching        |
+| 8    | Brute-force TSP and nearest neighbor with 2-opt |
+
+## Team contributions
+
+- **Edwin Segovia — Student A:** Parts 1, 2, 3, and 7
+- **Yannick Mangelschots — Student B:** Parts 4, 5, and 6
+- **Shared responsibilities:** Part 8, final report, deployment, and presentation.
