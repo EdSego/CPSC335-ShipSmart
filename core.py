@@ -678,10 +678,10 @@ def tour_heuristic(start, stops, dist):
     current_location = start
 
     while len(unvisited) > 0:
-        # Assuming the first unvisted stop is the closest
+        # Assuming the first unvisited stop is the closest
         nearest = unvisited[0]
 
-        # Compare the distance to every reamining stop.
+        # Compare the distance to every remaining stop.
         for stop in unvisited:
             if dist[current_location][stop] < dist[current_location][nearest]:
                 nearest = stop
@@ -692,7 +692,7 @@ def tour_heuristic(start, stops, dist):
         unvisited.remove(nearest)
         # Update our location for the next iteration.
         current_location = nearest
-    # 2-opt 
+    # Phase 2: 2-opt 
     # Calculate the total cost
     best_cost = tour_cost(order,dist)
 
@@ -701,7 +701,8 @@ def tour_heuristic(start, stops, dist):
     while improved:
         # Assuming no improvement exists at the start of each pass. 
         improved = False
-        # Start at index 1
+        # Start at index 1 to keep the
+        # starting locaiton fixed.
         for i in range(1, len(order)-1):
             # j is after i
             for j in range(i + 1, len(order)):
@@ -711,13 +712,13 @@ def tour_heuristic(start, stops, dist):
                     + order[i:j+1][::-1]
                     + order[j+1:]
                 )
-            # Calculate the cost of new route
-            new_cost = tour_cost(new_order,dist)
-            # Keep the new route only if it is shorter
-            if new_cost < best_cost:
-                order = new_order
-                best_cost = new_cost
-                improved = True
+                # Calculate the cost of new route
+                new_cost = tour_cost(new_order,dist)
+                # Keep the new route only if it is shorter
+                if new_cost < best_cost:
+                    order = new_order
+                    best_cost = new_cost
+                    improved = True
 
 
     return (order,best_cost)
