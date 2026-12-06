@@ -59,10 +59,13 @@ Yes, a ratio of about 2 is reasonable for both algorithms if the input size doub
 Using your app, describe one setting where greedy loses to DP. Give the numbers from both, and explain in your own words why greedy's choice was worse.
 
 Express van weight limit (kg): 48
+
 Candidates to consider (top of the priority list): 16
 
 Delivery Values:
+
 Greedy: 238
+
 DP: 273
 
 DP delivered 35 more delivery value than greedy. Greedy chose items based on the best value-to-weight ratio, but that did not result in the best overall combination. DP considered different combinations of items and found a better way to use the 48 kg weight limit. Greedy's choice was worse because it picked items with the highest value-to-weight ratio first, without considering the best combination of items. This caused it to miss a combination that could fit within the 48 kg limit and give a higher total value.
@@ -76,7 +79,9 @@ At 9 stops, brute force finishes in 1.092 seconds
 Example: 
 
 Heuristic route: SoCal Fulfillment Center → Imperial Hwy Shops → Lakeview → Pioneer Apartments → Old Town → Downtown Lofts → Cedar Ridge → Harbor Plaza → College Park → SoCal Fulfillment Center
+
 Heuristic: 95 min
+
 Brute Force: 93 min
 
 Brute Force was 2 minutes faster than Heuristic
