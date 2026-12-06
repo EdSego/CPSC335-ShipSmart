@@ -52,6 +52,7 @@ Yes, a ratio of about 2 is reasonable for both algorithms if the input size doub
 ## 6. Greedy vs dynamic programming
 
 Using your app, describe one setting where greedy loses to DP. Give the numbers from both, and explain in your own words why greedy's choice was worse.
+
 Express van weight limit (kg): 48
 Candidates to consider (top of the priority list): 16
 
