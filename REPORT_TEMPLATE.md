@@ -18,6 +18,7 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 ## 3. Self-check result
 
 Paste a screenshot of `python check_project.py` (the summary lines).
+
 ![alt text](image.png)
 
 ## 4. Big-O table
@@ -40,23 +41,31 @@ Paste a screenshot of `python check_project.py` (the summary lines).
 ## 5. Doubling test (Speed report tab)
 
 Run the doubling test for TWO functions. For each, paste the table (or a screenshot) and answer:
+
 Merge Sort: ![alt text](image-1.png)
+
 dp_select: ![alt text](image-2.png)
 
 - What ratio do you see when n doubles?
+
 Ratio ~2
 - Does it match your Big-O? If not, why might that be?
+
 Yes, a ratio of about 2 is reasonable for both algorithms if the input size doubles. merge_sort grows slightly faster than 2, while dp_select grows about 2 if only the number of items doubles and capacity stays the same. Small test sizes and computer performance can cause slightly different results.
 
 
 ## 6. Greedy vs dynamic programming
 
 Using your app, describe one setting where greedy loses to DP. Give the numbers from both, and explain in your own words why greedy's choice was worse.
+
 Express van weight limit (kg): 48
+
 Candidates to consider (top of the priority list): 16
 
 Delivery Values:
+
 Greedy: 238
+
 DP: 273
 
 DP delivered 35 more delivery value than greedy. Greedy chose items based on the best value-to-weight ratio, but that did not result in the best overall combination. DP considered different combinations of items and found a better way to use the 48 kg weight limit. Greedy's choice was worse because it picked items with the highest value-to-weight ratio first, without considering the best combination of items. This caused it to miss a combination that could fit within the 48 kg limit and give a higher total value.
@@ -64,15 +73,20 @@ DP delivered 35 more delivery value than greedy. Greedy chose items based on the
 ## 7. The NP-hard part
 
 - Up to how many stops does brute force finish in under 5 seconds on your laptop?
+
 At 9 stops, brute force finishes in 1.092 seconds
 - In one example, how far was the heuristic from the exact answer?
 Example: 
+
 Heuristic route: SoCal Fulfillment Center → Imperial Hwy Shops → Lakeview → Pioneer Apartments → Old Town → Downtown Lofts → Cedar Ridge → Harbor Plaza → College Park → SoCal Fulfillment Center
+
 Heuristic: 95 min
+
 Brute Force: 93 min
 
 Brute Force was 2 minutes faster than Heuristic
 - In 2-3 sentences: why can't we use brute force for 50 stops?
+
 Brute force is too slow for 50 stops because it has to check every possible order of the stops (50!). The number of possible routes grows extremely fast, making it take an unrealistic amount of time to check them all. That's why we use heuristics to find a good route much faster.
 
 ## 8. Limitations
@@ -84,6 +98,7 @@ Two limitations of your app or of the simulated data.
 ## 9. Contributions
 
 Each student writes 2-3 sentences on what they built and tested.
+
 Edwin - I was responsible for implementing and testing parts 1,2,3, and 7. I also contributed to Part 8 and the report. Lastly, I managed the Github repository and deployed the completed application using Streamlit Community Cloud.
 
 Yannick - I was responsible for parts 4, 5, and 6 where I worked on the greedy selection, dynamic programming, and graph algorithms. I also wrote most of the report.
